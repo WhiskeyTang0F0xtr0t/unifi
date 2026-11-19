@@ -51,22 +51,21 @@ If your device is not on this list, message me and we can modfiy the script for 
 - Folder with all certifcates(CA, Client, Private Key), script, deb packages
 - Configure User Variables (in```wtf-wpa.sh``` or ```var-wtf-wpa.txt```)
 
-### "config" folder example
-I created a folder called "config" that contains the following:
+### "config" folder example (Unifi OS 6.x)
 ```shell
 CA.pem
 Client.pem
 PrivateKey.pem
-libpcsclite1_1.9.1-1_arm64.deb
-wpasupplicant_2.9.0-21_arm64.deb
+libpcsclite1_2.3.3-1_arm64.deb
+wpasupplicant_2.10-24_arm64.deb
 wtf-wpa.sh
 var-wtf-wpa.txt
 ```
 
 You will need to provide your own certificates, but the script, deb files and variable file are available below:
 - [wtf-wpa.sh](wtf-wpa.sh)
-- [wpasupplicant_2.9.0-21_arm64.deb](deb%20packages/wpasupplicant_2.9.0-21_arm64.deb) - wpa_supplicant installer
-- [libpcsclite1_1.9.1-1_arm64.deb](deb%20packages/libpcsclite1_1.9.1-1_arm64.deb) - Dependancy for wpasupplicant_2.9.0-21_arm64.deb
+- [wpasupplicant_2.10-24_arm64.deb](deb%20packages/wpasupplicant_2.10-24_arm64.deb) - wpa_supplicant installer
+- [libpcsclite1_2.3.3-1_arm64.deb](deb%20packages/libpcsclite1_2.3.3-1_arm64.deb) - Dependancy for wpasupplicant_2.9.0-21_arm64.deb
 - [var-wtf-wpa.txt](var-wtf-wpa.txt) (_optional, but recommended_)
 
 ### USER VARIABLES
@@ -128,9 +127,9 @@ total 1276
 -rw-r----- 1 root root    6399 Jun 10 16:24 CA.pem
 -rw-r----- 1 root root    1123 Jun 10 16:24 Client.pem
 -rw-r----- 1 root root     891 Jun 10 16:37 PrivateKey.pem
--rw-r--r-- 1 root root   59464 Jan 27  2024 libpcsclite1_1.9.1-1_arm64.deb
+-rw-r--r-- 1 root root   59464 Jan 27  2024 libpcsclite1_2.3.3-1_arm64.deb
 -rw-r--r-- 1 root root     629 Oct  5 12:13 var-wtf-wpa.txt
--rw-r--r-- 1 root root 1188492 Jan 25  2024 wpasupplicant_2.9.0-21_arm64.deb
+-rw-r--r-- 1 root root 1188492 Jan 25  2024 wpasupplicant_2.10-24_arm64.deb
 -rwxr-xr-x 1 root root   29593 Oct  7 12:45 wtf-wpa.sh*
 root@UDMPRO:~/config#
 ```
@@ -186,52 +185,54 @@ root@UDMPRO:~/config#
 <summary>Log Output Example</summary>
   
 ```shell
-[2025-04-10 18:08:35] - *** Logging to: log-wtf-wpa.log ***
-[2025-04-10 18:08:35] - *** Script Version: 2.3 ***
-[2025-04-10 18:08:35] - *** VERIFICATION MODE ***
-[2025-04-10 18:08:35] - *** Checking for variables ***
-[2025-04-10 18:08:35] - INFO: Found - var-file: /root/config/var-wtf-wpa.txt
-[2025-04-10 18:08:35] - INFO: Found - backupPath: /root/config
-[2025-04-10 18:08:35] - INFO: Found - libpcspkg: libpcsclite1_1.9.1-1_arm64.deb
-[2025-04-10 18:08:35] - INFO: Found - wpapkg: wpasupplicant_2.9.0-21_arm64.deb
-[2025-04-10 18:08:35] - INFO: Found - inetONTmac: 12:34:56:78:AB:CD
-[2025-04-10 18:08:35] - INFO: Found - backupPath: /root/config
-[2025-04-10 18:08:35] - INFO: Found - CA_filename: CA.pem
-[2025-04-10 18:08:35] - INFO: Found - Client_filename: Client.pem
-[2025-04-10 18:08:35] - INFO: Found - PrivateKey_filename: PrivateKey.pem
-[2025-04-10 18:08:35] - INFO: Found - confPath: /etc/wpa_supplicant/conf
-[2025-04-10 18:08:35] - INFO: Found - certPath: /etc/wpa_supplicant/conf
-[2025-04-10 18:08:35] - INFO: Found - debPath: /etc/wpa_supplicant/packages
-[2025-04-10 18:08:35] - *** Checking Hardware ***
-[2025-04-10 18:08:35] - INFO: Hardware - UniFi Dream Machine Pro
-[2025-04-10 18:08:35] - INFO: WAN Interface: eth8
-[2025-04-10 18:08:35] - INFO: Override WAN Interface: eth8
-[2025-04-10 18:08:35] - INFO: Compare WAN Interface: MATCHED
-[2025-04-10 18:08:35] - *** Checking for required directories ***
-[2025-04-10 18:08:35] - INFO: Found - Backup Path: /root/config
-[2025-04-10 18:08:35] - INFO: Found - debPath: /etc/wpa_supplicant/packages
-[2025-04-10 18:08:35] - INFO: Found - certPath: /etc/wpa_supplicant/conf
-[2025-04-10 18:08:35] - INFO: Found - confPath: /etc/wpa_supplicant/conf
-[2025-04-10 18:08:35] - INFO: Found - override: /etc/systemd/system/wpa_supplicant.service.d
-[2025-04-10 18:08:35] - *** Checking for required deb packages ***
-[2025-04-10 18:08:35] - INFO: Found - deb_pkg: /etc/wpa_supplicant/packages/libpcsclite1_1.9.1-1_arm64.deb
-[2025-04-10 18:08:35] - INFO: Found - deb_pkg: /etc/wpa_supplicant/packages/wpasupplicant_2.9.0-21_arm64.deb
-[2025-04-10 18:08:35] - *** Checking for required certificates ***
-[2025-04-10 18:08:35] - INFO: Found - CA: /etc/wpa_supplicant/conf/CA.pem
-[2025-04-10 18:08:35] - INFO: Found - Client: /etc/wpa_supplicant/conf/Client.pem
-[2025-04-10 18:08:35] - INFO: Found - PrivateKey: /etc/wpa_supplicant/conf/PrivateKey.pem
-[2025-04-10 18:08:35] - *** Checking for wpa_supplicant conf files ***
-[2025-04-10 18:08:35] - INFO: Found - wpa_conf: /etc/wpa_supplicant/conf/wpa_supplicant.conf
-[2025-04-10 18:08:35] - INFO: Found - override: /etc/systemd/system/wpa_supplicant.service.d/override.conf
-[2025-04-10 18:08:35] - *** Checking wpa_supplicant service ***
-[2025-04-10 18:08:35] - INFO: wpa_supplicant installed: 2:2.9.0-21
-[2025-04-10 18:08:35] - INFO: wpa_supplicant is active
-[2025-04-10 18:08:35] - INFO: wpa_supplicant is enabled
-[2025-04-10 18:08:35] - *** Checking recovery service ***
-[2025-04-10 18:08:35] - INFO: wtf-wpa.service is enabled
-[2025-04-10 18:08:35] - *** Testing connection to google.com:80 ***
-[2025-04-10 18:08:35] - INFO: Attempt 1/3: netcat google.com:80 SUCCESSFUL
-[2025-04-10 18:08:35] - *** Process complete ***
+[2026-11-19 10:13:54] - *** Logging to: log-wtf-wpa.log ***
+[2026-11-19 10:13:54] - *** Script Version: 3.0 ***
+[2026-11-19 10:13:54] - *** VERIFICATION MODE ***
+[2026-11-19 10:13:54] - *** Checking for variables ***
+[2026-11-19 10:13:54] - INFO: Found - var-file: /root/config/var-wtf-wpa.txt
+[2026-11-19 10:13:54] - INFO: Found - backupPath: /root/config
+[2026-11-19 10:13:54] - INFO: Found - libpcspkg: libpcsclite1_2.3.3-1_arm64.deb
+[2026-11-19 10:13:54] - INFO: Found - wpapkg: wpasupplicant_2.10-24_arm64.deb
+[2026-11-19 10:13:54] - INFO: Found - inetONTmac: 94:62:69:44:E8:F1
+[2026-11-19 10:13:54] - INFO: Found - backupPath: /root/config
+[2026-11-19 10:13:54] - INFO: Found - CA_filename: CA.pem
+[2026-11-19 10:13:54] - INFO: Found - Client_filename: Client.pem
+[2026-11-19 10:13:54] - INFO: Found - PrivateKey_filename: PrivateKey.pem
+[2026-11-19 10:13:54] - INFO: Found - confPath: /etc/wpa_supplicant/conf
+[2026-11-19 10:13:54] - INFO: Found - certPath: /etc/wpa_supplicant/conf
+[2026-11-19 10:13:54] - INFO: Found - debPath: /etc/wpa_supplicant/packages
+[2026-11-19 10:13:54] - *** Checking Hardware ***
+[2026-11-19 10:13:54] - INFO: Hardware - UniFi Dream Machine Pro
+[2026-11-19 10:13:54] - INFO: WAN Interface: eth8
+[2026-11-19 10:13:54] - INFO: Override WAN Interface: eth8
+[2026-11-19 10:13:54] - INFO: Compare WAN Interface: MATCHED
+[2026-11-19 10:13:54] - *** Checking for required directories ***
+[2026-11-19 10:13:54] - INFO: Found - Backup Path: /root/config
+[2026-11-19 10:13:54] - INFO: Found - debPath: /etc/wpa_supplicant/packages
+[2026-11-19 10:13:54] - INFO: Found - certPath: /etc/wpa_supplicant/conf
+[2026-11-19 10:13:54] - INFO: Found - confPath: /etc/wpa_supplicant/conf
+[2026-11-19 10:13:54] - INFO: Found - override: /etc/systemd/system/wpa_supplicant.service.d
+[2026-11-19 10:13:54] - *** Checking for required deb packages ***
+[2026-11-19 10:13:54] - INFO: Found - deb_pkg: /etc/wpa_supplicant/packages/libpcsclite1_2.3.3-1_arm64.deb
+[2026-11-19 10:13:54] - INFO: Found - deb_pkg: /etc/wpa_supplicant/packages/wpasupplicant_2.10-24_arm64.deb
+[2026-11-19 10:13:54] - *** Checking for required certificates ***
+[2026-11-19 10:13:54] - INFO: Found - CA: /etc/wpa_supplicant/conf/CA.pem
+[2026-11-19 10:13:54] - INFO: Found - Client: /etc/wpa_supplicant/conf/Client.pem
+[2026-11-19 10:13:54] - INFO: Found - PrivateKey: /etc/wpa_supplicant/conf/PrivateKey.pem
+[2026-11-19 10:13:54] - *** Checking for wpa_supplicant conf files ***
+[2026-11-19 10:13:54] - INFO: Found - wpa_conf: /etc/wpa_supplicant/conf/wpa_supplicant.conf
+[2026-11-19 10:13:54] - INFO: Found - override: /etc/systemd/system/wpa_supplicant.service.d/override.conf
+[2026-11-19 10:13:54] - *** Checking wpa_supplicant service ***
+[2026-11-19 10:13:54] - INFO: wpa_supplicant installed: 2:2.10-24
+[2026-11-19 10:13:54] - INFO: wpa_supplicant is active
+[2026-11-19 10:13:54] - INFO: wpa_supplicant is enabled
+[2026-11-19 10:13:54] - *** Checking recovery service ***
+[2026-11-19 10:13:55] - INFO: wtf-wpa.service is enabled
+[2026-11-19 10:13:55] - *** Checking wpa_supplicant authentication ***
+[2026-11-19 10:13:55] - INFO: wpa_supplicant already authenticated
+[2026-11-19 10:13:55] - *** Testing connection to google.com:80 ***
+[2026-11-19 10:13:55] - INFO: Attempt 1/3: netcat google.com:80 SUCCESSFUL
+[2026-11-19 10:13:55] - *** Process complete ***
 ```
 </details>
 ------
