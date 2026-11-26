@@ -14,3 +14,6 @@ A script to setup the splunk-forwader service.
 ## [wpa_supplicant](wpa_supplicant)
 Check/repair/install the wpa_supplicant setup on UDM hardware with formatted status messages and logging.
 This does not use the podman method depricated by Unifi some time ago and works directly on the hardware's debian OS.
+
+## AI disclosure
+This repository follows the [ai-disclosure convention](https://github.com/ggfevans/ai-disclosure). See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
